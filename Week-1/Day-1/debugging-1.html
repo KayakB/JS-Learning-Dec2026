@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World</title>
+</head>
+<body>
+    <h1 id="heading">Hello, World!</h1>
+    <style>
+        #heading {
+            color: blue;
+        }</style>
+    <button id="buttonWithText">Click Me!</button>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let heading = document.getElementById("heading");
+            let buttonWithText = document.getElementById("buttonWithText");
+
+            buttonWithText.addEventListener("click", function () {
+                heading.textContent = "Text Changed!";
+        })
+        })
+    </script>
+</body>
+</html>
+
+
+<!--
+why the code didnt initially work
+
+because the script was being ran before the content, and its looking for code that is loaded 
+onto the page below the body
+
+The error that appear in the console of the developer inspection tool on the browser showed
+
+Uncaught TypeError:  *It is because the addEventListener method cannot read this type.*
+
+How do we fix this?
+
+We fixed it by ensuring the "DOMContentLoaded" function was opperating properly and coded correctly.
+
+By wraping the code in the eventListener, it caused the addEventListener to wait until the DOMContentLoaded fully.
+Which in turn eliminated the TypeError found previously.
+
+Always put youy <script>at the bottom of the body if you are not using a .js file to link you
+-->
